@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>Chandu's Mart — Fresh Groceries Delivered Faster</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Geist", "ui-sans-serif", "system-ui", "sans-serif"],
+              serif: ["Instrument Serif", "ui-serif", "Georgia", "serif"],
+              mono: ["Geist Mono", "ui-monospace", "monospace"],
+            },
+            colors: {
+              ink: {
+                900: "#0A1410",
+                800: "#11201A",
+                700: "#1B2D26",
+                600: "#2A3F37",
+                500: "#506660",
+                400: "#7B8D87",
+                300: "#A8B5B0",
+                200: "#D6DDD9",
+                100: "#EEF2F0",
+                50: "#F7F9F7",
+              },
+              em: {
+                950: "#022C20",
+                900: "#053F2C",
+                800: "#075F44",
+                700: "#077A57",
+                600: "#059669",
+                500: "#10B57A",
+                400: "#3DD18F",
+                300: "#7BE3B1",
+                200: "#B9F0D2",
+                100: "#DDF8E6",
+                50: "#EEFCF4",
+              },
+              sun: {
+                700: "#B45309",
+                600: "#D97706",
+                500: "#F59E0B",
+                400: "#FBBF24",
+                300: "#FCD34D",
+                200: "#FDE68A",
+                100: "#FEF3C7",
+                50: "#FFFBEB",
+              },
+            },
+            boxShadow: {
+              soft: "0 1px 2px rgba(10,20,16,0.04), 0 8px 24px -8px rgba(10,20,16,0.10)",
+              card: "0 1px 2px rgba(10,20,16,0.04), 0 24px 60px -20px rgba(10,20,16,0.18)",
+              glow: "0 0 0 1px rgba(16,181,122,0.18), 0 20px 60px -20px rgba(16,181,122,0.45)",
+              ring: "0 0 0 1px rgba(10,20,16,0.06), 0 1px 2px rgba(10,20,16,0.04)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        --bg: #f7f9f7;
+        --bg-2: #eef2f0;
+        --ink: #0a1410;
+        --em: #059669;
+        --em-2: #10b57a;
+        --sun: #fbbf24;
+      }
+      html,
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        font-feature-settings: "ss01", "cv11";
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      ::selection {
+        background: #10b57a33;
+        color: #022c20;
+      }
+
+      /* Dark mode */
+      html.dark {
+        --bg: #060b09;
+        --bg-2: #0a1410;
+        --ink: #eef2f0;
+      }
+      html.dark body {
+        background: var(--bg);
+        color: var(--ink);
+      }
+
+      /* Display + serif */
+      .font-display {
+        font-family: "Geist", sans-serif;
+        letter-spacing: -0.035em;
+      }
+      .font-italic-serif {
+        font-family: "Instrument Serif", serif;
+        font-style: italic;
+        letter-spacing: -0.01em;
+      }
+
+      /* Glass */
+      .glass {
+        background: rgba(255, 255, 255, 0.62);
+        backdrop-filter: blur(20px) saturate(140%);
+        -webkit-backdrop-filter: blur(20px) saturate(140%);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset,
+          0 30px 80px -30px rgba(7, 95, 68, 0.18);
+      }
+      html.dark .glass {
+        background: rgba(17, 32, 26, 0.55);
+        border-color: rgba(255, 255, 255, 0.06);
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+          0 30px 80px -30px rgba(0, 0, 0, 0.6);
+      }
+      .glass-dark {
+        background: rgba(10, 20, 16, 0.55);
+        backdrop-filter: blur(20px) saturate(140%);
+        -webkit-backdrop-filter: blur(20px) saturate(140%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      /* Noise + grain */
+      .grain::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.5;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");
+      }
+
+      /* Marquee */
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .marquee-track {
+        animation: marquee 38s linear infinite;
+      }
+
+      /* Floaters */
+      @keyframes floaty {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) rotate(var(--r, 0deg));
+        }
+        50% {
+          transform: translate3d(0, -14px, 0) rotate(calc(var(--r, 0deg) + 4deg));
+        }
+      }
+      .floaty {
+        animation: floaty 8s ease-in-out infinite;
+      }
+
+      @keyframes spinslow {
+        to { transform: rotate(360deg); }
+      }
+      .spinslow { animation: spinslow 28s linear infinite; }
+
+      /* Scrolling chips */
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 0.8rem;
+        border-radius: 999px;
+        font-size: 12.5px;
+        line-height: 1;
+        font-weight: 500;
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(10, 20, 16, 0.06);
+        color: #0a1410;
+        backdrop-filter: blur(10px);
+        white-space: nowrap;
+      }
+
+      /* Pulse dot */
+      @keyframes pulseDot {
+        0% { box-shadow: 0 0 0 0 rgba(16,181,122,0.55); }
+        70% { box-shadow: 0 0 0 10px rgba(16,181,122,0); }
+        100% { box-shadow: 0 0 0 0 rgba(16,181,122,0); }
+      }
+      .pulse-dot { animation: pulseDot 1.8s infinite; }
+
+      /* gradient mesh blobs */
+      .mesh-blob {
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(60px);
+        opacity: 0.55;
+        pointer-events: none;
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-thumb { background: #cdd5d1; border-radius: 999px; }
+      ::-webkit-scrollbar-thumb:hover { background: #aab5b0; }
+      html.dark ::-webkit-scrollbar-thumb { background: #1b2d26; }
+
+      /* Number tabular */
+      .tab-nums { font-variant-numeric: tabular-nums; }
+
+      /* Hide horizontal overflow */
+      body { overflow-x: hidden; }
+
+      /* Stop FOUC */
+      #root:empty::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: var(--bg);
+      }
+
+      /* dotted bg */
+      .dotted {
+        background-image: radial-gradient(rgba(10, 20, 16, 0.08) 1px, transparent 1px);
+        background-size: 18px 18px;
+      }
+
+      /* Soft sheen on cards */
+      .sheen {
+        position: relative;
+        overflow: hidden;
+      }
+      .sheen::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%);
+        transform: translateX(-100%);
+        transition: transform 0.9s ease;
+        pointer-events: none;
+      }
+      .sheen:hover::after { transform: translateX(100%); }
+
+      /* hide focus ring noise */
+      *:focus { outline: none; }
+      button:focus-visible, a:focus-visible {
+        outline: 2px solid #10b57a;
+        outline-offset: 3px;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script>
+      // Filter known framer-motion v11 dev-mode key warning (children:[null, child] inside Tl/l)
+      const __origErr = console.error;
+      console.error = function (...args) {
+        const msg = String(args[0] || "");
+        if (msg.includes("unique \"key\" prop") || msg.includes("Each child in a list")) return;
+        return __origErr.apply(this, args);
+      };
+    </script>
+
+    <script
+      src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+      integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+      integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"
+      integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://unpkg.com/framer-motion@11.18.2/dist/framer-motion.js"></script>
+
+    <script type="text/babel" src="src/grocery-svg.jsx"></script>
+    <script type="text/babel" src="src/ui.jsx"></script>
+    <script type="text/babel" src="src/loader.jsx"></script>
+    <script type="text/babel" src="src/nav.jsx"></script>
+    <script type="text/babel" src="src/hero.jsx"></script>
+    <script type="text/babel" src="src/categories.jsx"></script>
+    <script type="text/babel" src="src/products.jsx"></script>
+    <script type="text/babel" src="src/offers.jsx"></script>
+    <script type="text/babel" src="src/why.jsx"></script>
+    <script type="text/babel" src="src/app-promo.jsx"></script>
+    <script type="text/babel" src="src/testimonials.jsx"></script>
+    <script type="text/babel" src="src/footer.jsx"></script>
+    <script type="text/babel" src="src/cart.jsx"></script>
+    <script type="text/babel" src="src/local.jsx"></script>
+    <script type="text/babel" src="src/app.jsx"></script>
+  </body>
+</html>
